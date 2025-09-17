@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Partidas Rankeadas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #B45253, #37353E);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.5);
+            width: 400px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            color: #f1c40f;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 1em;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            font-size: 1em;
+            font-weight: bold;
+            color: #fff;
+            background: #e74c3c;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .resultado {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>⚔️ Calculadora Rankeada ⚔️</h1>
+        <label for="nome">Nome do Jogador:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome">
+
+        <label for="vitorias">Vitórias:</label>
+        <input type="number" id="vitorias" placeholder="Número de vitórias">
+
+        <label for="derrotas">Derrotas:</label>
+        <input type="number" id="derrotas" placeholder="Número de derrotas">
+
+        <button onclick="calcularNivel()">Calcular Nível</button>
+
+        <div id="resultado" class="resultado"></div>
+    </div>
+
+    <script>
+        function calcularSaldo(vitorias, derrotas) {
+            return vitorias - derrotas;
+        }
+
+        function calcularNivel() {
+            let nome = document.getElementById("nome").value;
+            let vitorias = parseInt(document.getElementById("vitorias").value);
+            let derrotas = parseInt(document.getElementById("derrotas").value);
+            let saldoVitorias = calcularSaldo(vitorias, derrotas);
+            let nivel = "";
+
+            if (vitorias < 10) {
+                nivel = "Ferro";
+            } else if (vitorias >= 11 && vitorias <= 20) {
+                nivel = "Bronze";
+            } else if (vitorias >= 21 && vitorias <= 50) {
+                nivel = "Prata";
+            } else if (vitorias >= 51 && vitorias <= 80) {
+                nivel = "Ouro";
+            } else if (vitorias >= 81 && vitorias <= 90) {
+                nivel = "Diamante";
+            } else if (vitorias >= 91 && vitorias <= 100) {
+                nivel = "Lendário";
+            } else if (vitorias >= 101) {
+                nivel = "Imortal";
+            }
+
+            document.getElementById("resultado").innerHTML =
+                `👤 O Herói <span style="color:#f39c12">${nome}</span> tem saldo de <span style="color:#2ecc71">${saldoVitorias}</span> e está no nível <span style="color:#e67e22">${nivel}</span>`;
+        }
+    </script>
+</body>
+
+</html>
